@@ -15,7 +15,10 @@ class KnowledgeMemory:
         try:
             self.base_path.mkdir(parents=True, exist_ok=True)
         except PermissionError:
-            logger.warning("KnowledgeMemory directory %s is not writable; running in read-only mode", self.base_path)
+            logger.warning(
+                "KnowledgeMemory directory %s is not writable; running in read-only mode",
+                self.base_path,
+            )
         self._index: dict[str, list[str]] = {}
         self._load_from_disk()
 

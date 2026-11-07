@@ -34,7 +34,10 @@ class ProgressCallback(Protocol):
 
 class BenchmarkRunner:
     def __init__(
-        self, base_url: str = "http://localhost:8000", concurrency: int = 5, auth_token: str | None = None
+        self,
+        base_url: str = "http://localhost:8000",
+        concurrency: int = 5,
+        auth_token: str | None = None,
     ) -> None:
         self.base_url = base_url.rstrip("/")
         self.concurrency = concurrency

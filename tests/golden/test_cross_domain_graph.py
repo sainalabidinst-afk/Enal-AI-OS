@@ -13,19 +13,22 @@ Verifies:
 
 import pytest
 
-from apps.cross_domain_graph.schemas import (
+from apps.decision_intelligence_platform.sub_capabilities.cross_domain_graph.schemas import (
     GraphQueryRequest,
     GraphQueryResult,
     InferenceResult,
     MemoryLayer,
     NodeType,
     RelationType,
+    GraphNode,
+    GraphEdge,
+    ResolvedEntity,
 )
-from apps.cross_domain_graph.memory_scanner import MemoryScanner
-from apps.cross_domain_graph.entity_resolver import EntityResolver
-from apps.cross_domain_graph.edge_extractor import EdgeExtractor
-from apps.cross_domain_graph.graph_builder import GraphBuilder
-from apps.cross_domain_graph.engine import CrossDomainGraphEngine
+from apps.decision_intelligence_platform.sub_capabilities.cross_domain_graph.memory_scanner import MemoryScanner
+from apps.decision_intelligence_platform.sub_capabilities.cross_domain_graph.entity_resolver import EntityResolver
+from apps.decision_intelligence_platform.sub_capabilities.cross_domain_graph.edge_extractor import EdgeExtractor
+from apps.decision_intelligence_platform.sub_capabilities.cross_domain_graph.graph_builder import GraphBuilder
+from apps.decision_intelligence_platform.sub_capabilities.cross_domain_graph.engine import CrossDomainGraphEngine
 
 
 # ---------------------------------------------------------------------------
@@ -40,7 +43,6 @@ def engine():
 
 @pytest.fixture
 def sample_nodes():
-    from apps.cross_domain_graph.schemas import GraphNode
     return [
         GraphNode(id="n1", name="Interest Rate", domain="trading", layer="knowledge",
                   node_type=NodeType.CONCEPT, description="Interest rate policy"),
@@ -73,7 +75,6 @@ class TestMemoryScanner:
     def test_scan_returns_graph_nodes(self, engine):
         """Test that scanned nodes have proper GraphNode structure."""
         import asyncio
-        from apps.cross_domain_graph.schemas import GraphNode
         scanner = engine.scanner
         nodes = asyncio.get_event_loop().run_until_complete(
             scanner.scan_layer(layer=MemoryLayer.EPISODIC.value, query="revenue", limit=5)
@@ -103,8 +104,6 @@ class TestMemoryScanner:
 class TestEntityResolver:
     def test_resolve_same_entity_different_domains(self, engine, sample_nodes):
         """Test that same entity across domains is resolved."""
-        from apps.cross_domain_graph.schemas import GraphNode
-
         nodes = [
             GraphNode(id="n1", name="Federal Reserve", domain="trading", layer="knowledge",
                       node_type=NodeType.ENTITY, description="Central bank"),
@@ -116,7 +115,6 @@ class TestEntityResolver:
 
     def test_resolve_returns_resolved_entities(self, engine, sample_nodes):
         """Test that resolution produces ResolvedEntity objects."""
-        from apps.cross_domain_graph.schemas import ResolvedEntity
         resolved = engine.resolver.resolve_all(sample_nodes)
         for entity in resolved:
             assert isinstance(entity, ResolvedEntity)
@@ -142,7 +140,6 @@ class TestEdgeExtractor:
 
     def test_extract_relationship_types(self, engine, sample_nodes):
         """Test that extracted edges have valid relationship types."""
-        from apps.cross_domain_graph.schemas import GraphNode
         nodes = [
             GraphNode(id="n1", name="A", domain="d1", layer="knowledge",
                       node_type=NodeType.ENTITY, description="Entity A"),
@@ -155,7 +152,6 @@ class TestEdgeExtractor:
 
     def test_extract_with_context(self, engine):
         """Test edge extraction guided by query context."""
-        from apps.cross_domain_graph.schemas import GraphNode
         nodes = [
             GraphNode(id="n1", name="System Outage", domain="ops", layer="episodic",
                       node_type=NodeType.ISSUE, description="Recent outage"),
@@ -197,8 +193,6 @@ class TestGraphBuilder:
 
     def test_find_path(self, engine):
         """Test path finding between nodes."""
-        from apps.cross_domain_graph.schemas import GraphNode, GraphEdge, RelationType
-
         n1 = GraphNode(id="p1", name="Start", domain="d", layer="k", node_type=NodeType.ENTITY, description="Start node")
         n2 = GraphNode(id="p2", name="End", domain="d", layer="k", node_type=NodeType.ENTITY, description="End node")
         engine.builder.add_nodes([n1, n2])
@@ -214,8 +208,6 @@ class TestGraphBuilder:
 
     def test_load_save(self, engine):
         """Test graph persistence round-trip."""
-        from apps.cross_domain_graph.schemas import GraphNode
-
         n = GraphNode(id="persist_test", name="Persist", domain="test", layer="knowledge",
                       node_type=NodeType.ENTITY, description="Persistence test")
         engine.builder.add_nodes([n])

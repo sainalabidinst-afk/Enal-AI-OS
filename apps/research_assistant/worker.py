@@ -47,7 +47,7 @@ class ResearchAssistantWorker:
                 "sources": [...],
                 "citation_style": "apa",
                 "max_sources": 20,
-                "include_contradictions": true
+                "include_contradictions": true,
             }
 
         Returns:

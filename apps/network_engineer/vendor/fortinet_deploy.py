@@ -35,7 +35,7 @@ class FortinetDeployAdapter(VendorDeploymentAdapter):
             "device_id": device_id,
             "status": "simulated",
             "checks": checks,
-            "results": {check: "passed" for check in checks},
+            "results": dict.fromkeys(checks, "passed"),
             "vendor": "fortinet",
         }
 

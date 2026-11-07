@@ -7,7 +7,7 @@ router = APIRouter(prefix="/models")
 
 
 class ModelRouteRequest(BaseModel):
-    taskType: str = ""
+    task_type: str = ""
     capability: str = ""
     context: dict | None = None
 

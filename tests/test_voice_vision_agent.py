@@ -44,7 +44,7 @@ class TestVoiceAgent:
             assert hasattr(result, "language")
 
     @pytest.mark.asyncio
-    async def test_speak_delegates_to_tts_service(self):
+    async def test_speak_delegates_to_tts_service(self, monkeypatch):
         from unittest.mock import AsyncMock, patch
 
         from backend.app.core.config import settings
@@ -56,31 +56,31 @@ class TestVoiceAgent:
             sample_rate=22050,
             provider="mock",
         )
-        with patch.object(settings, "TTS_PROVIDER", "mock"):
-            with patch(
-                "backend.app.core.tts_service.TTSService.speak",
-                new_callable=AsyncMock,
-                return_value=mock_result,
-            ) as mock_speak:
-                from backend.app.core.voice_vision_agent import VoiceAgent
+        monkeypatch.setenv("TTS_PROVIDER", "mock")
+        with patch(
+            "backend.app.core.tts_service.TTSService.speak",
+            new_callable=AsyncMock,
+            return_value=mock_result,
+        ) as mock_speak:
+            from backend.app.core.voice_vision_agent import VoiceAgent
 
-                va = VoiceAgent()
-                result = await va.speak("hello")
-                assert isinstance(result, bytes)
-                assert len(result) > 0
-                mock_speak.assert_awaited_once()
+            va = VoiceAgent()
+            result = await va.speak("hello")
+            assert isinstance(result, bytes)
+            assert len(result) > 0
+            mock_speak.assert_awaited_once()
 
     @pytest.mark.asyncio
-    async def test_transcribe_with_unknown_provider_raises(self):
-        from unittest.mock import patch
-
-        from backend.app.core.config import settings
+    async def test_transcribe_with_unknown_provider_raises(self, monkeypatch):
         from backend.app.core.stt_service import STTService
+        from backend.app.core.config import clear_settings_cache
 
-        with patch.object(settings, "STT_PROVIDER", "unknown_provider"):
-            service = STTService()
-            with pytest.raises(ValueError, match="Unknown STT provider"):
-                await service.transcribe(b"fake_audio")
+        monkeypatch.setenv("STT_PROVIDER", "unknown_provider")
+        clear_settings_cache()
+
+        service = STTService()
+        with pytest.raises(ValueError, match="Unknown STT provider"):
+            await service.transcribe(b"fake_audio")
 
 
 class TestSTTService:

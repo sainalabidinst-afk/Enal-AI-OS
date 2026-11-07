@@ -1,3 +1,5 @@
+from functools import lru_cache
+
 from pydantic import (
     AliasChoices,
     BaseModel,
@@ -141,9 +143,11 @@ class Settings(BaseSettings):
         if not self.AUTH_ACCOUNT.username.strip() or not is_password_hash(
             self.AUTH_ACCOUNT.password_hash.get_secret_value()
         ):
-            raise ValueError(
-                "AUTH_ACCOUNT must define a username and a valid scrypt password hash."
-            )
+            if not self.TESTING or self.AUTH_ACCOUNT.username.strip():
+                raise ValueError(
+                    "AUTH_ACCOUNT must define a username and a valid scrypt password hash."
+                )
+            # In testing mode, allow empty account for testing unconfigured scenarios
         return self
 
     def require_database_url(self) -> str:
@@ -154,4 +158,28 @@ class Settings(BaseSettings):
         return self.DATABASE_URL
 
 
-settings = Settings()
+@lru_cache
+def get_settings() -> Settings:
+    """Cached getter for Settings to enable lazy evaluation."""
+    return Settings()
+
+
+def clear_settings_cache() -> None:
+    """Clear the cached settings to force reload from environment."""
+    get_settings.cache_clear()
+
+
+class _SettingsProxy:
+    """Lazy proxy for backwards compatibility with `from config import settings`."""
+
+    def __getattr__(self, name: str):
+        return getattr(get_settings(), name)
+
+    def __setattr__(self, name: str, value):
+        raise AttributeError("Settings are immutable; modify environment variables instead.")
+
+    def __repr__(self):
+        return f"_SettingsProxy({get_settings()!r})"
+
+
+settings = _SettingsProxy()

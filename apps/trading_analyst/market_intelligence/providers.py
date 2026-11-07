@@ -46,9 +46,7 @@ class BaseMarketProvider(ABC):
     requires_api_key: bool = False
 
     @abstractmethod
-    async def fetch_ohlcv(
-        self, symbol: str, timeframe: str, limit: int = 100
-    ) -> list[dict]:
+    async def fetch_ohlcv(self, symbol: str, timeframe: str, limit: int = 100) -> list[dict]:
         """Fetch OHLCV candlestick data."""
 
     @abstractmethod
@@ -103,7 +101,9 @@ class BinanceProvider(BaseMarketProvider):
         if not tf:
             raise ValueError(f"Unsupported timeframe: {timeframe}")
 
-        url = f"{self.BINANCE_BASE}/api/v3/klines?symbol={symbol.upper()}&interval={tf}&limit={limit}"
+        url = (
+            f"{self.BINANCE_BASE}/api/v3/klines?symbol={symbol.upper()}&interval={tf}&limit={limit}"
+        )
         data = await asyncio.to_thread(self._fetch_json, url)
 
         if not isinstance(data, list):
@@ -258,10 +258,18 @@ class MarketDataAggregator:
             try:
                 data = await provider.fetch_ohlcv(symbol, timeframe, limit)
                 if data:
-                    logger.info("OHLCV from %s: %d candles for %s", provider.name, len(data), symbol)
+                    logger.info(
+                        "OHLCV from %s: %d candles for %s", provider.name, len(data), symbol
+                    )
                     return data
             except Exception as e:
-                logger.warning("Provider %s failed for %s %s: %s", provider.name, symbol, timeframe, e)
+                logger.warning(
+                    "Provider %s failed for %s %s: %s",
+                    provider.name,
+                    symbol,
+                    timeframe,
+                    e,
+                )
                 errors.append(f"{provider.name}: {e}")
 
         raise MarketProviderError(

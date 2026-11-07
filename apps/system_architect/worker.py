@@ -43,7 +43,7 @@ class SystemArchitectWorker:
                 "existing_adrs": ["ADR-001"],
                 "constraints": [],
                 "focus_areas": [],
-                "include_recommendations": true
+                "include_recommendations": true,
             }
 
         Returns:

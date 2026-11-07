@@ -17,9 +17,8 @@ Usage:
 from __future__ import annotations
 
 import logging
-from typing import Any
 
-from apps.trading_analyst.market_intelligence.models import OHLCV, TradingContext
+from apps.trading_analyst.market_intelligence.models import TradingContext
 from apps.trading_analyst.market_intelligence.providers import (
     BinanceProvider,
     MarketDataAggregator,

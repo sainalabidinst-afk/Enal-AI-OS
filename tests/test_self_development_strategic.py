@@ -36,6 +36,9 @@ from apps.self_development.schemas import (
     ImprovementProposal,
 )
 
+# Mark all tests in this module as integration tests requiring PostgreSQL
+pytestmark = pytest.mark.integration
+
 NOW = datetime(2026, 10, 4, 12, 0, tzinfo=UTC)
 
 

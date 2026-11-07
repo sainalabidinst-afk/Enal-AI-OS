@@ -48,7 +48,18 @@ def test_login_rejects_invalid_credentials_generically(username: str, password: 
 
 
 def test_login_fails_closed_without_configured_account(monkeypatch):
-    monkeypatch.setattr(settings, "AUTH_ACCOUNT", AuthAccountSettings())
+    monkeypatch.setenv(
+        "AUTH_ACCOUNT", '{"username": "", "password_hash": "", "roles": [], "permissions": []}'
+    )
+    monkeypatch.setenv("TESTING", "True")
+    from backend.app.core.config import clear_settings_cache
+
+    clear_settings_cache()
+    from fastapi.testclient import TestClient
+
+    from backend.app.main import app
+
+    client = TestClient(app)
 
     response = client.post(
         "/api/v1/auth/login",
@@ -59,16 +70,39 @@ def test_login_fails_closed_without_configured_account(monkeypatch):
 
 
 def test_token_with_revoked_permission_is_rejected(monkeypatch):
+    import json
+
+    from fastapi.testclient import TestClient
+
+    from backend.app.core.passwords import hash_password
+    from backend.app.main import app
+
+    client = TestClient(app)
+
     response = client.post(
         "/api/v1/auth/login",
         data={"username": "test", "password": "test"},
     )
     token = response.json()["access_token"]
-    monkeypatch.setattr(
-        settings,
+    # Use a valid scrypt hash for the test account
+    test_password_hash = hash_password("test")
+    monkeypatch.setenv(
         "AUTH_ACCOUNT",
-        settings.AUTH_ACCOUNT.model_copy(update={"permissions": ["model:read", "read"]}),
+        json.dumps(
+            {
+                "username": "test",
+                "password_hash": test_password_hash,
+                "roles": ["default"],
+                "permissions": ["model:read", "read"],
+            }
+        ),
     )
+    monkeypatch.setenv("TESTING", "True")
+    from backend.app.core.config import clear_settings_cache
+
+    clear_settings_cache()
+    # Create new client with updated settings
+    client = TestClient(app)
 
     response = client.get(
         "/api/v1/auth/me",
@@ -85,7 +119,23 @@ async def test_startup_policy_grants_only_configured_permissions(monkeypatch):
         password_hash=hash_password("test-password"),
         permissions=["read"],
     )
-    monkeypatch.setattr(settings, "AUTH_ACCOUNT", account)
+    # Set environment variables for the test account
+    import json
+
+    monkeypatch.setenv(
+        "AUTH_ACCOUNT",
+        json.dumps(
+            {
+                "username": "policy-test",
+                "password_hash": hash_password("test-password"),
+                "roles": ["admin"],
+                "permissions": ["read"],
+            }
+        ),
+    )
+    from backend.app.core.config import clear_settings_cache
+
+    clear_settings_cache()
 
     await seed_default_security_policies()
 

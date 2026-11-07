@@ -1,105 +1,65 @@
 [build-system]
-requires = ["hatchling"]
-build-backend = "hatchling.build"
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
 
 [project]
-name = "enal-backend"
-version = "3.1.0rc1"
-description = "Enal AI OS Backend — AI Operating System API"
-requires-python = ">=3.11"
+name = "enal-ai-os"
+version = "3.1.0-rc1"
+description = "Enal Cognitive Platform (ECP) — AI Operating System"
+readme = "README.md"
 license = {text = "MIT"}
-authors = [
-    {name = "Enal AI OS", email = "contact@enal.ai"},
-]
-keywords = ["ai", "api", "fastapi", "multi-agent", "llm"]
-classifiers = [
-    "Development Status :: 3 - Alpha",
-    "Intended Audience :: Developers",
-    "License :: OSI Approved :: MIT License",
-    "Programming Language :: Python :: 3.11",
-    "Programming Language :: Python :: 3.12",
-    "Framework :: FastAPI",
-]
-
-dependencies = [
-    "fastapi>=0.109.0",
-    "uvicorn[standard]>=0.27.0",
-    "sqlalchemy>=2.0.0",
-    "qdrant-client>=1.7.0",
-    "redis>=5.0.0",
-    "pydantic>=2.6.0",
-    "pydantic-settings>=2.0.0",
-    "litellm>=1.40.0",
-    "langchain-openai>=0.1.0",
-    "langchain-core>=0.1.0",
-    "httpx>=0.26.0",
-    "pyyaml>=6.0",
-    "aiohttp>=3.9.0",
-    "python-multipart>=0.0.9",
-    "psycopg2-binary>=2.9.0",
-    "pyjwt>=2.8.0",
-    "apscheduler>=3.10.0",
-    "yfinance>=0.2.40",
-]
-
-[project.optional-dependencies]
-dev = [
-    "pytest>=8.0.0",
-    "pytest-asyncio>=0.23.0",
-    "ruff>=0.4.0",
-    "black>=24.4.0",
-    "mypy>=1.8.0",
-    "httpx2>=2.0.0",
-]
-
-[tool.hatch.build.targets.wheel]
-packages = ["backend"]
-
-[tool.pytest.ini_options]
-testpaths = ["tests", "backend/tests"]
-pythonpath = ["."]
-asyncio_mode = "auto"
-addopts = "-v"
-norecursedirs = ["tests/reference", "backend/tests/reference"]
+requires-python = ">=3.11"
+dependencies = []
 
 [tool.ruff]
 line-length = 100
 target-version = "py311"
-# Ruff ignores exclude patterns for paths passed explicitly on the command line
-# unless force-exclude is set. CI lints `real_cases/` by path, so without this
-# the generated fixtures below get linted anyway (1289 spurious errors).
-force-exclude = true
-extend-exclude = [
-    "real_cases",
-    "golden",
-    "golden_tests",
-    "audit_output",
-    "onboarding_output",
-    "repo_inspect_output*",
-    ".kilo",
-    "tools",
+select = [
+    "E",   # pycodestyle errors
+    "W",   # pycodestyle warnings
+    "F",   # pyflakes
+    "I",   # isort
+    "UP",  # pyupgrade
+    "B",   # flake8-bugbear
+    "C4",  # flake8-comprehensions
+]
+ignore = [
+    "E501",  # line too long - handled by formatter
+    "B008",  # do not perform function calls in argument defaults
+    "PLR2004",  # magic value used in comparison
+    "PLR0913",  # too many arguments
+    "PLR0915",  # too many statements
+    "PLR0917",  # too many positional arguments
+    "T201",  # print found
+    "T203",  # print found with `...`
+    "TRY003",  # specifying long messages outside exc_info
+    "ARG001",  # unused function argument
+    "ARG002",  # unused method argument
 ]
 
-[tool.ruff.lint]
-select = ["E", "F", "I", "N", "W", "UP"]
-ignore = []
-
-[tool.ruff.lint.per-file-ignores]
-"benchmarks/*" = ["E501"]
-"scripts/*" = ["E501"]
-"certification/scripts/*" = ["E501"]
-"fix_stage2.py" = ["E501"]
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+line-ending = "lf"
+docstring-code-format = true
 
 [tool.mypy]
 python_version = "3.11"
-strict = false
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+disallow_incomplete_defs = true
+check_untyped_defs = true
+no_implicit_optional = true
+strict_optional = true
+warn_redundant_casts = true
+warn_unused_ignores = true
+follow_imports = "silent"
 ignore_missing_imports = true
-explicit_package_bases = true
-namespace_packages = true
-exclude = ["real_cases"]
+warn_no_return = true
+show_error_codes = true
 
-[tool.pyright]
-extraPaths = ["."]
-pythonVersion = "3.11"
-typeCheckingMode = "basic"
-reportMissingImports = "warning"
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+asyncio_default_test_loop_scope = "function"

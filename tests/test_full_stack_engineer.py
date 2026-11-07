@@ -131,7 +131,7 @@ async def test_engine_test_engineering() -> None:
     engine = FullStackEngineerEngine()
     request = FullStackRequest(
         operation=OperationType.test_engineering,
-        inputs={"source_path": ".", "module_path": "apps.full_stack_engineer"},
+        inputs={"source_path": "apps/full_stack_engineer", "module_path": "apps.full_stack_engineer"},
         context={"project_id": "test-eng", "language": "python"},
     )
     report = await engine.review(request)
@@ -176,7 +176,11 @@ async def test_engine_full_stack_review(tmp_path: Path) -> None:
     engine = FullStackEngineerEngine()
     request = FullStackRequest(
         operation=OperationType.full_stack_review,
-        inputs={"repo_path": str(tmp_path)},
+        inputs={
+            "repo_path": str(tmp_path),
+            "source_path": "apps/full_stack_engineer",
+            "module_path": "apps.full_stack_engineer",
+        },
         context={"project_id": "full", "language": "python"},
     )
     report = await engine.review(request)
@@ -205,7 +209,14 @@ async def test_worker_execute(tmp_path: Path) -> None:
 async def test_worker_unknown_operation_falls_back(tmp_path: Path) -> None:
     """Worker falls back to full_stack_review for unknown operations."""
     worker = FullStackEngineerWorker()
-    result = await worker.execute({"operation": "unknown", "inputs": {"repo_path": str(tmp_path)}})
+    result = await worker.execute({
+        "operation": "unknown",
+        "inputs": {
+            "repo_path": str(tmp_path),
+            "source_path": "apps/full_stack_engineer",
+            "module_path": "apps.full_stack_engineer",
+        },
+    })
     assert result["operation"] == "full_stack_review"
 
 
@@ -307,7 +318,11 @@ async def test_engine_quality_score_range(tmp_path: Path) -> None:
     engine = FullStackEngineerEngine()
     request = FullStackRequest(
         operation=OperationType.full_stack_review,
-        inputs={"repo_path": str(tmp_path)},
+        inputs={
+            "repo_path": str(tmp_path),
+            "source_path": "apps/full_stack_engineer",
+            "module_path": "apps.full_stack_engineer",
+        },
         context={"project_id": "quality", "language": "python"},
     )
     report = await engine.review(request)
@@ -329,7 +344,11 @@ async def test_worker_returns_dict(tmp_path: Path) -> None:
         result = await worker.execute(
             {
                 "operation": op,
-                "inputs": {"repo_path": str(tmp_path)},
+                "inputs": {
+                    "repo_path": str(tmp_path),
+                    "source_path": "apps/full_stack_engineer",
+                    "module_path": "apps.full_stack_engineer",
+                },
                 "context": {"project_id": f"worker-{op}", "language": "python"},
             }
         )

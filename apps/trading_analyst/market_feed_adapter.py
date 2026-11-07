@@ -20,7 +20,10 @@ from collections.abc import Callable
 from dataclasses import dataclass, field
 from typing import Any
 
-from apps.trading_analyst.market_intelligence.provider import RateLimitError, fetch_multi_timeframe_async
+from apps.trading_analyst.market_intelligence.provider import (
+    RateLimitError,
+    fetch_multi_timeframe_async,
+)
 
 logger = logging.getLogger(__name__)
 

@@ -104,17 +104,13 @@ class TestStatus:
 
 class TestSingleton:
     def test_disabled_by_default_returns_none(self, monkeypatch):
-        from backend.app.core import config
-
-        monkeypatch.setattr(config.settings, "GPU_INFERENCE_ENABLED", False)
+        monkeypatch.setenv("GPU_INFERENCE_ENABLED", "False")
         reset_gpu_service()
         assert get_gpu_service() is None
 
     def test_enabled_returns_singleton_and_resets(self, monkeypatch, tmp_path):
-        from backend.app.core import config
-
-        monkeypatch.setattr(config.settings, "GPU_INFERENCE_ENABLED", True)
-        monkeypatch.setattr(config.settings, "GPU_MODEL_PATH", str(tmp_path))
+        monkeypatch.setenv("GPU_INFERENCE_ENABLED", "True")
+        monkeypatch.setenv("GPU_MODEL_PATH", str(tmp_path))
         reset_gpu_service()
 
         first = get_gpu_service()
@@ -134,11 +130,12 @@ class TestSingleton:
 class TestModelRouterFallback:
     @pytest.mark.asyncio
     async def test_gpu_request_falls_back_when_disabled(self, monkeypatch):
+        monkeypatch.setenv("GPU_INFERENCE_ENABLED", "False")
+        monkeypatch.setenv("GPU_FALLBACK_ENABLED", "True")
+        reset_gpu_service()
+
         from backend.app.core import config
         from backend.app.core.model_router import ModelRouter
-
-        monkeypatch.setattr(config.settings, "GPU_INFERENCE_ENABLED", False)
-        monkeypatch.setattr(config.settings, "GPU_FALLBACK_ENABLED", True)
 
         captured: dict = {}
 
@@ -159,11 +156,12 @@ class TestModelRouterFallback:
 
     @pytest.mark.asyncio
     async def test_gpu_request_raises_when_fallback_disabled(self, monkeypatch):
-        from backend.app.core import config
-        from backend.app.core.model_router import ModelRouter
+        monkeypatch.setenv("GPU_INFERENCE_ENABLED", "False")
+        monkeypatch.setenv("GPU_FALLBACK_ENABLED", "False")
+        reset_gpu_service()
 
-        monkeypatch.setattr(config.settings, "GPU_INFERENCE_ENABLED", False)
-        monkeypatch.setattr(config.settings, "GPU_FALLBACK_ENABLED", False)
+        from backend.app.core.model_router import ModelRouter
+        from backend.app.core.gpu_inference_service import GPUUnavailableError
 
         with pytest.raises(GPUUnavailableError):
             await ModelRouter().acomplete(

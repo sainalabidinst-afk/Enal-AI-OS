@@ -66,10 +66,10 @@ def test_cross_pack_runtime_invocation() -> None:
     """Verify that packs can be instantiated and invoked at runtime."""
     from apps import get_app
 
-    decision_app = get_app("decision-intelligence")
-    trading_app = get_app("trading-analyst")
-    system_app = get_app("system-architect")
-    self_dev_app = get_app("self-development")
+    decision_app = get_app("decision_intelligence")
+    trading_app = get_app("trading_analyst")
+    system_app = get_app("system_architect")
+    self_dev_app = get_app("self_development")
 
     assert decision_app is not None
     assert trading_app is not None

@@ -26,7 +26,10 @@ class TelemetryCollector:
         try:
             self.base_dir.mkdir(parents=True, exist_ok=True)
         except PermissionError:
-            logger.warning("TelemetryCollector directory %s is not writable; running in read-only mode", self.base_dir)
+            logger.warning(
+                "TelemetryCollector directory %s is not writable; running in read-only mode",
+                self.base_dir,
+            )
         self._files: dict[str, Any] = {}
 
     def _path(self, event_type: EventType | str) -> Path:

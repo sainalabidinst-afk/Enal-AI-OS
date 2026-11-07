@@ -17,7 +17,10 @@ class EpisodicMemory:
         try:
             self.base_path.mkdir(parents=True, exist_ok=True)
         except PermissionError:
-            logger.warning("EpisodicMemory directory %s is not writable; running in read-only mode", self.base_path)
+            logger.warning(
+                "EpisodicMemory directory %s is not writable; running in read-only mode",
+                self.base_path,
+            )
         self._episodes: dict[str, EpisodicMemoryEntry] = {}
         self._load_from_disk()
 

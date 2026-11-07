@@ -25,7 +25,10 @@ class BlueprintRepository:
         try:
             self.storage_path.mkdir(parents=True, exist_ok=True)
         except PermissionError:
-            logger.warning("BlueprintRepository directory %s is not writable; running in read-only mode", self.storage_path)
+            logger.warning(
+                "BlueprintRepository directory %s is not writable; running in read-only mode",
+                self.storage_path,
+            )
         self._agents: dict[str, dict[str, Any]] = {}
         self._tools: dict[str, dict[str, Any]] = {}
         self._load()

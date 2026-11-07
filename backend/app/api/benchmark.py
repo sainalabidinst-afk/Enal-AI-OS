@@ -80,7 +80,7 @@ async def get_benchmark_suite():
 async def run_benchmark(request: Request):
     auth_header = request.headers.get("Authorization", "")
     auth_token = auth_header.split(" ", 1)[1] if auth_header.startswith("Bearer ") else None
-    
+
     suite = _load_suite_from_disk()
     if not suite.cases:
         return {
@@ -320,11 +320,13 @@ async def get_benchmark_history():
     for path in sorted(history_dir.glob("*.json")):
         try:
             data = json.loads(path.read_text(encoding="utf-8"))
-            entries.append({
-                "id": path.stem,
-                "avg_score": data.get("avg_score", 0),
-                "created_at": data.get("timestamp"),
-            })
+            entries.append(
+                {
+                    "id": path.stem,
+                    "avg_score": data.get("avg_score", 0),
+                    "created_at": data.get("timestamp"),
+                }
+            )
         except Exception:
             continue
     return entries

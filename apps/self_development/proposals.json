@@ -1938,13 +1938,7 @@
       "confidence": 0.8,
       "expected_impact": "Reduce duplication across packs",
       "status": "draft",
-      "metadata": {
-        "reconciliation": {
-          "action": "deduplicated",
-          "reason": "Repeated legacy IDs described the same generic pattern; one unique draft is retained for code-level review.",
-          "duplicate_records": 17
-        }
-      }
+      "metadata": {}
     },
     {
       "id": "imp-bf3efce8",
@@ -1957,13 +1951,7 @@
       "confidence": 0.8,
       "expected_impact": "Reduce duplication across packs",
       "status": "draft",
-      "metadata": {
-        "reconciliation": {
-          "action": "deduplicated",
-          "reason": "Repeated legacy IDs described the same generic pattern; one unique draft is retained for code-level review.",
-          "duplicate_records": 17
-        }
-      }
+      "metadata": {}
     },
     {
       "id": "imp-1fca5b8d",
@@ -1976,13 +1964,7 @@
       "confidence": 0.8,
       "expected_impact": "Reduce duplication across packs",
       "status": "draft",
-      "metadata": {
-        "reconciliation": {
-          "action": "deduplicated",
-          "reason": "Repeated legacy IDs described the same generic pattern; one unique draft is retained for code-level review.",
-          "duplicate_records": 17
-        }
-      }
+      "metadata": {}
     },
     {
       "id": "imp-db0bedc9",
@@ -1995,13 +1977,7 @@
       "confidence": 0.8,
       "expected_impact": "Reduce duplication across packs",
       "status": "draft",
-      "metadata": {
-        "reconciliation": {
-          "action": "deduplicated",
-          "reason": "Repeated legacy IDs described the same generic pattern; one unique draft is retained for code-level review.",
-          "duplicate_records": 17
-        }
-      }
+      "metadata": {}
     },
     {
       "id": "imp-6cd9c3f7",
@@ -2014,13 +1990,33 @@
       "confidence": 0.8,
       "expected_impact": "Reduce duplication across packs",
       "status": "draft",
-      "metadata": {
-        "reconciliation": {
-          "action": "deduplicated",
-          "reason": "Repeated legacy IDs described the same generic pattern; one unique draft is retained for code-level review.",
-          "duplicate_records": 17
-        }
-      }
+      "metadata": {}
+    },
+    {
+      "id": "imp-36fc2613",
+      "target_type": "governance",
+      "target_id": "apps/digital_twin_engine",
+      "improvement_type": "governance",
+      "description": "Pack digital_twin_engine missing real_cases",
+      "estimated_effort": "low",
+      "risk": "low",
+      "confidence": 0.9,
+      "expected_impact": "Governance compliance improved",
+      "status": "draft",
+      "metadata": {}
+    },
+    {
+      "id": "imp-a0b9bb6f",
+      "target_type": "governance",
+      "target_id": "apps/reverse_engineer",
+      "improvement_type": "governance",
+      "description": "Pack reverse_engineer missing real_cases",
+      "estimated_effort": "low",
+      "risk": "low",
+      "confidence": 0.9,
+      "expected_impact": "Governance compliance improved",
+      "status": "draft",
+      "metadata": {}
     }
   ]
 }

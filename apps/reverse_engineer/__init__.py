@@ -1,10 +1,9 @@
 """
-Reverse Engineer Capability Pack — apps/reverse_engineer
-=========================================================
+Standalone Reverse Engineer Pack
+================================
 
-Integrates morluto/rea as a formal ECP Capability Pack for evidence-based
-reverse engineering of native binaries, Electron/JavaScript apps, .NET
-assemblies, and web applications.
+REA Morluto engine wrapper for binary analysis.
+Available both as part of security_platform and standalone.
 """
 
 from apps.reverse_engineer.app import ReverseEngineerCapabilityPack

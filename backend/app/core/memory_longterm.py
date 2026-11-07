@@ -17,7 +17,10 @@ class LongTermMemory(MemoryLayer):
         try:
             self.base_path.mkdir(parents=True, exist_ok=True)
         except PermissionError:
-            logger.warning("LongTermMemory directory %s is not writable; running in read-only mode", self.base_path)
+            logger.warning(
+                "LongTermMemory directory %s is not writable; running in read-only mode",
+                self.base_path,
+            )
 
     async def store(
         self,

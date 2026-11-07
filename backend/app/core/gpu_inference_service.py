@@ -327,3 +327,7 @@ def reset_gpu_service() -> None:
     global _service
     with _service_lock:
         _service = None
+    # Clear settings cache so new environment variables are picked up
+    from backend.app.core.config import clear_settings_cache
+
+    clear_settings_cache()

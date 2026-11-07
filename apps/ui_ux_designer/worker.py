@@ -50,7 +50,7 @@ class UIUXDesignerWorker:
                 "business_context": {"domain": "e-commerce", "project_name": "Online Shop"},
                 "inputs": {"product_requirements": ["Users must checkout in 3 steps"]},
                 "personas": [{"name": "Alice", "role": "Customer", "goals": [...]}],
-                "output_format": "json"
+                "output_format": "json",
             }
 
         Returns:

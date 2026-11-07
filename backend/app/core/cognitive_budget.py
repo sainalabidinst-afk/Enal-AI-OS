@@ -1,9 +1,10 @@
 import logging  # noqa: I001
 from dataclasses import dataclass, field
-from enum import StrEnum, Enum  # noqa: F401
+from enum import StrEnum
+from functools import lru_cache
 from typing import Any
 
-from backend.app.core.config import settings
+from backend.app.core.config import get_settings
 
 logger = logging.getLogger(__name__)
 
@@ -31,14 +32,22 @@ class CognitiveBudget:
     metadata: dict[str, Any] = field(default_factory=dict)
 
 
+class _SettingsProxy:
+    def __getattr__(self, name: str):
+        return getattr(get_settings(), name)
+
+
+_settings = _SettingsProxy()
+
+
 class CognitiveBudgetManager:
     def __init__(self):
         self.complexity_model_map = {
-            TaskComplexity.TRIVIAL: settings.DEFAULT_MODEL,
-            TaskComplexity.SIMPLE: settings.DEFAULT_MODEL,
-            TaskComplexity.MEDIUM: settings.DEFAULT_REASONING_MODEL,
-            TaskComplexity.COMPLEX: settings.DEFAULT_REASONING_MODEL,
-            TaskComplexity.VERY_COMPLEX: settings.DEFAULT_REASONING_MODEL,
+            TaskComplexity.TRIVIAL: _settings.DEFAULT_MODEL,
+            TaskComplexity.SIMPLE: _settings.DEFAULT_MODEL,
+            TaskComplexity.MEDIUM: _settings.DEFAULT_REASONING_MODEL,
+            TaskComplexity.COMPLEX: _settings.DEFAULT_REASONING_MODEL,
+            TaskComplexity.VERY_COMPLEX: _settings.DEFAULT_REASONING_MODEL,
         }
         self.token_budget_map = {
             TaskComplexity.TRIVIAL: 1024,
@@ -74,12 +83,12 @@ class CognitiveBudgetManager:
             max_tokens=max_tokens,
             temperature=0.3
             if complexity in [TaskComplexity.COMPLEX, TaskComplexity.VERY_COMPLEX]
-            else 0.7,  # noqa: E501
+            else 0.7,
             require_reflection=require_reflection,
             require_review=complexity in [TaskComplexity.COMPLEX, TaskComplexity.VERY_COMPLEX],
             max_iterations=3
             if complexity == TaskComplexity.VERY_COMPLEX
-            else (2 if complexity == TaskComplexity.COMPLEX else 1),  # noqa: E501
+            else (2 if complexity == TaskComplexity.COMPLEX else 1),
             estimated_duration_seconds=duration_map.get(complexity, 60),
         )
 
@@ -90,11 +99,13 @@ class CognitiveBudgetManager:
             "create",
             "design",
             "implement",
+            "design",
+            "implement",
             "architecture",
             "system",
             "platform",
             "enterprise",
-        ]  # noqa: E501
+        ]
         medium_keywords = ["analyze", "write", "generate", "configure", "setup"]
         simple_keywords = ["fix", "update", "rename", "delete", "list"]
         if any(k in lower for k in complex_keywords):
@@ -102,7 +113,7 @@ class CognitiveBudgetManager:
                 TaskComplexity.VERY_COMPLEX
                 if len(task_description) > 500
                 else TaskComplexity.COMPLEX
-            )  # noqa: E501
+            )
         if any(k in lower for k in medium_keywords):
             return TaskComplexity.MEDIUM
         if any(k in lower for k in simple_keywords):
@@ -110,4 +121,9 @@ class CognitiveBudgetManager:
         return TaskComplexity.TRIVIAL
 
 
-cognitive_budget = CognitiveBudgetManager()
+@lru_cache
+def get_cognitive_budget_manager() -> CognitiveBudgetManager:
+    return CognitiveBudgetManager()
+
+
+cognitive_budget = get_cognitive_budget_manager()

@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import pytest
-
 from apps.trading_analyst.market_intelligence.providers import (
     MarketDataAggregator,
     MarketProviderError,
@@ -38,10 +37,18 @@ class FakeProvider:
 @pytest.mark.asyncio
 async def test_fetch_multi_timeframe_returns_all_requested_timeframes():
     data = {
-        "15m": [{"timestamp": 1, "open": 1.0, "high": 2.0, "low": 0.5, "close": 1.5, "volume": 100.0}],
-        "1h": [{"timestamp": 1, "open": 1.0, "high": 2.0, "low": 0.5, "close": 1.5, "volume": 100.0}],
-        "4h": [{"timestamp": 1, "open": 1.0, "high": 2.0, "low": 0.5, "close": 1.5, "volume": 100.0}],
-        "1d": [{"timestamp": 1, "open": 1.0, "high": 2.0, "low": 0.5, "close": 1.5, "volume": 100.0}],
+        "15m": [
+            {"timestamp": 1, "open": 1.0, "high": 2.0, "low": 0.5, "close": 1.5, "volume": 100.0}
+        ],
+        "1h": [
+            {"timestamp": 1, "open": 1.0, "high": 2.0, "low": 0.5, "close": 1.5, "volume": 100.0}
+        ],
+        "4h": [
+            {"timestamp": 1, "open": 1.0, "high": 2.0, "low": 0.5, "close": 1.5, "volume": 100.0}
+        ],
+        "1d": [
+            {"timestamp": 1, "open": 1.0, "high": 2.0, "low": 0.5, "close": 1.5, "volume": 100.0}
+        ],
     }
     aggregator = MarketDataAggregator([FakeProvider(data=data)])
     result = await aggregator.fetch_multi_timeframe("BTCUSDT", ["15m", "1h", "4h", "1d"])
@@ -61,7 +68,9 @@ async def test_fetch_multi_timeframe_falls_back_when_provider_fails():
 @pytest.mark.asyncio
 async def test_fetch_multi_timeframe_is_alias_for_get_multi_timeframe():
     data = {
-        "1h": [{"timestamp": 1, "open": 1.0, "high": 2.0, "low": 0.5, "close": 1.5, "volume": 100.0}],
+        "1h": [
+            {"timestamp": 1, "open": 1.0, "high": 2.0, "low": 0.5, "close": 1.5, "volume": 100.0}
+        ],
     }
     aggregator = MarketDataAggregator([FakeProvider(data=data)])
     via_get = await aggregator.get_multi_timeframe("BTCUSDT", ["1h"])

@@ -1,12 +1,9 @@
 from datetime import datetime
-from typing import Any
 
-from sqlalchemy import Column, DateTime, Enum, Float, Integer, JSON, String, Text
-from sqlalchemy.dialects.postgresql import UUID as PG_UUID
-import uuid
+from sqlalchemy import JSON, Column, DateTime, Enum, Float, Integer, String
 
-from backend.app.db.session import Base
 from backend.app.core.enums import PackStatus
+from backend.app.db.session import Base
 
 
 class PackModel(Base):
@@ -26,6 +23,7 @@ class PackModel(Base):
 
     def to_record(self):
         from backend.app.core.governance import PackRecord, PackStatus
+
         return PackRecord(
             pack_id=self.pack_id,
             name=self.name,

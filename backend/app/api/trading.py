@@ -191,7 +191,11 @@ async def get_feed_status():
 @router.get("/feed/stream")
 async def stream_feed(
     request: Request,
-    symbol: str = Query(default_factory=lambda: settings.DEFAULT_TRADING_SYMBOL, min_length=2, max_length=20),
+    symbol: str = Query(
+        default_factory=lambda: settings.DEFAULT_TRADING_SYMBOL,
+        min_length=2,
+        max_length=20,
+    ),
     interval: float = Query(5.0, ge=1.0, le=60.0),
     lookback: int = Query(20, ge=5, le=200),
 ):

@@ -21,7 +21,10 @@ class StateRecovery:
         try:
             self.base_path.mkdir(parents=True, exist_ok=True)
         except PermissionError:
-            logger.warning("StateRecovery directory %s is not writable; running in read-only mode", self.base_path)
+            logger.warning(
+                "StateRecovery directory %s is not writable; running in read-only mode",
+                self.base_path,
+            )
 
     async def save(self, workflow_id: str, step_id: str, state: dict[str, Any]):
         checkpoint = Checkpoint(workflow_id=workflow_id, step_id=step_id, state=state)
