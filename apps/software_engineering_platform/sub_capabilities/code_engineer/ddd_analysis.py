@@ -1,6 +1,6 @@
 """
 DDD Analysis
-=============
+============
 
 Domain-Driven Design pattern analysis.
 
@@ -13,7 +13,7 @@ Domain-Driven Design pattern analysis.
 - Anti-Corruption Layer: translation between contexts
 """
 
-from apps.code_engineer.architecture_patterns import ArchitectureFinding, ArchitectureSeverity
+from .architecture_base import ArchitectureFinding, ArchitectureSeverity
 
 
 class DDDAnalyzer:

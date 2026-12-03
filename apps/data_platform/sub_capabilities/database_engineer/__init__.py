@@ -4,8 +4,8 @@ Database Engineer — __init__.py
 
 from typing import Any
 
-from apps.database_engineer.engine import DatabaseEngineerEngine
-from apps.database_engineer.schemas import (
+from .engine import DatabaseEngineerEngine
+from .schemas import (
     BackupPlan,
     ColumnDefinition,
     DatabaseAnalysisRecord,
@@ -27,7 +27,7 @@ from apps.database_engineer.schemas import (
     TableDefinition,
     WorkloadProfile,
 )
-from apps.database_engineer.worker import DatabaseEngineerWorker
+from .worker import DatabaseEngineerWorker
 
 from apps.base import BaseReferenceApp
 

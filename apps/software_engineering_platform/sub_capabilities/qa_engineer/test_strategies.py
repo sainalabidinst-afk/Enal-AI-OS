@@ -13,7 +13,7 @@ from __future__ import annotations
 import logging
 from dataclasses import dataclass
 
-from apps.qa_engineer.schemas import Finding, FindingSeverity
+from .schemas import Finding, FindingSeverity
 
 logger = logging.getLogger(__name__)
 

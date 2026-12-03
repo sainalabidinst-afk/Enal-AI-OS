@@ -4,8 +4,8 @@ SRE Engineer — __init__.py
 
 from typing import Any
 
-from apps.sre_engineer.engine import SREEngineerEngine
-from apps.sre_engineer.schemas import (
+from .engine import SREEngineerEngine
+from .schemas import (
     BusinessContext,
     DashboardSpec,
     IncidentSeverity,
@@ -19,7 +19,7 @@ from apps.sre_engineer.schemas import (
     SREEngineerRequest,
     SREOperation,
 )
-from apps.sre_engineer.worker import SREEngineerWorker
+from .worker import SREEngineerWorker
 
 from apps.base import BaseReferenceApp
 

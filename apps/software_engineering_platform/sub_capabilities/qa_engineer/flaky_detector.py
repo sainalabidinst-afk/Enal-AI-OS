@@ -13,7 +13,7 @@ from collections import defaultdict
 from dataclasses import dataclass
 from typing import Any
 
-from apps.qa_engineer.schemas import FindingSeverity, FlakyClassification
+from .schemas import FindingSeverity, FlakyClassification
 
 logger = logging.getLogger(__name__)
 

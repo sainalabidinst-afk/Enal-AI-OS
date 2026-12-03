@@ -9,7 +9,7 @@ CQRS (Command Query Responsibility Segregation) analysis.
 - Separate read/write models for complex domains
 """
 
-from apps.code_engineer.architecture_patterns import ArchitectureFinding, ArchitectureSeverity
+from .architecture_base import ArchitectureFinding, ArchitectureSeverity
 
 
 class CQRSAnalyzer:

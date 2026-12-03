@@ -24,8 +24,8 @@ Pipeline:
 
 from typing import Any
 
-from apps.qa_engineer.engine import QAEngineerEngine
-from apps.qa_engineer.schemas import (
+from .engine import QAEngineerEngine
+from .schemas import (
     CoverageMetric,
     CoverageReport,
     Finding,
@@ -41,7 +41,7 @@ from apps.qa_engineer.schemas import (
     TestQualityRecord,
     TestType,
 )
-from apps.qa_engineer.worker import QAEngineerWorker
+from .worker import QAEngineerWorker
 
 from apps.base import BaseReferenceApp
 

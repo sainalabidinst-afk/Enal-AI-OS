@@ -4,8 +4,8 @@ AI Ethics & Governance Capability Pack — __init__.py
 
 from typing import Any
 
-from apps.ai_ethics_pack.engine import AIEthicsGovernanceEngine
-from apps.ai_ethics_pack.schemas import (
+from .engine import AIEthicsGovernanceEngine
+from .schemas import (
     AIEthicsGovernanceReport,
     AIEthicsGovernanceRequest,
     AIEthicsInputs,
@@ -15,8 +15,9 @@ from apps.ai_ethics_pack.schemas import (
     ComplianceMapping,
     EthicsAssessment,
     FairnessMetric,
+    EthicsAssessment,
 )
-from apps.ai_ethics_pack.worker import AIEthicsGovernanceWorker
+from .worker import AIEthicsGovernanceWorker
 
 from apps.base import BaseReferenceApp
 
@@ -37,7 +38,7 @@ class AIEthicsGovernanceApp(BaseReferenceApp):
     async def run(self, user_input: str, context: dict[str, Any] | None = None) -> dict[str, Any]:
         task = dict(context or {})
         task.setdefault("user_input", user_input)
-        return self.worker.execute(task)
+        return await self.worker.execute(task)
 
 
 def get_app() -> AIEthicsGovernanceApp:

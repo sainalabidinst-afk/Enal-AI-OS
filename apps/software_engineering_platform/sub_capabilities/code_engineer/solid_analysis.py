@@ -1,6 +1,6 @@
 """
 SOLID Analysis
-===============
+==============
 
 SOLID Principle analysis.
 
@@ -11,7 +11,7 @@ SOLID Principle analysis.
 - D: Dependency Inversion -- depend on abstractions, not concretions
 """
 
-from apps.code_engineer.architecture_patterns import ArchitectureFinding, ArchitectureSeverity
+from .architecture_base import ArchitectureFinding, ArchitectureSeverity
 
 
 class SOLIDAnalyzer:

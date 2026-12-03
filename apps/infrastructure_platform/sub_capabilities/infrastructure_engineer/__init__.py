@@ -4,8 +4,8 @@ Infrastructure Engineer — __init__.py
 
 from typing import Any
 
-from apps.infrastructure_engineer.engine import InfrastructureEngineerEngine
-from apps.infrastructure_engineer.schemas import (
+from .engine import InfrastructureEngineerEngine
+from .schemas import (
     BackupSchedule,
     BusinessContext,
     ClusterSpec,
@@ -30,7 +30,7 @@ from apps.infrastructure_engineer.schemas import (
     StorageType,
     VolumeSpec,
 )
-from apps.infrastructure_engineer.worker import InfrastructureEngineerWorker
+from .worker import InfrastructureEngineerWorker
 
 from apps.base import BaseReferenceApp
 

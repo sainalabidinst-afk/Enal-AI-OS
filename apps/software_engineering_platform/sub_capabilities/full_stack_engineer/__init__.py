@@ -33,12 +33,14 @@ class FullStackEngineerApp(BaseReferenceApp):
     async def _ensure_components(self):
         if self._components_loaded:
             return
-        from apps.code_engineer.architecture_reader import ArchitectureReader, read_architecture  # noqa: F401, I001
-        from apps.code_engineer.dependency_graph import DependencyGraphBuilder  # noqa: F401
-        from apps.code_engineer.impact_analyzer import ImpactAnalyzer  # noqa: F401
-        from apps.code_engineer.refactoring_engine import RefactoringEngine  # noqa: F401
-        from apps.code_engineer.regression_analyzer import RegressionAnalyzer  # noqa: F401
-        from apps.code_engineer.test_generator import TestGenerator  # noqa: F401
+        from .architecture_reader import ArchitectureReader, read_architecture
+        from .dependency_graph import DependencyGraphBuilder
+        from .impact_analyzer import ImpactAnalyzer
+        from .refactoring_engine import RefactoringEngine
+        from .regression_analyzer import RegressionAnalyzer
+        from .parser import code_parser
+        from .patch_generator import PatchGenerator
+        from .test_generator import TestGenerator
         from apps.full_stack_engineer.architecture_review import ArchitectureReviewEngine
         from apps.full_stack_engineer.code_review import FullStackCodeReviewEngine
         from apps.full_stack_engineer.performance_engineer import PerformanceEngineer
@@ -46,12 +48,17 @@ class FullStackEngineerApp(BaseReferenceApp):
         from apps.full_stack_engineer.release_engineer import ReleaseEngineer
         from apps.full_stack_engineer.test_engineer import TestEngineer
 
-        self.architecture_review_engine_cls = ArchitectureReviewEngine
-        self.code_review_engine_cls = FullStackCodeReviewEngine
-        self.refactoring_planner_cls = RefactoringPlanner
-        self.test_engineer_cls = TestEngineer
-        self.performance_engineer_cls = PerformanceEngineer
-        self.release_engineer_cls = ReleaseEngineer
+        self.architecture_reader_cls = ArchitectureReader
+        self.architecture_reader = read_architecture
+        self.dependency_graph_builder = DependencyGraphBuilder
+        self.impact_analyzer_cls = ImpactAnalyzer
+        self.refactoring_engine_cls = RefactoringEngine
+        self._repo_path = tempfile.mkdtemp()
+        self.patch_generator_cls = lambda: PatchGenerator(self._repo_path)  # type: ignore[arg-type]
+        self.regression_analyzer_cls = RegressionAnalyzer
+        self.test_generator_cls = TestGenerator
+        self.architecture_pattern_analyzer = architecture_pattern_analyzer
+        self.secure_coding_analyzer = secure_coding_analyzer
         self._components_loaded = True
 
     async def run(self, user_input: str, context: dict[str, Any] | None = None) -> dict[str, Any]:
@@ -59,6 +66,7 @@ class FullStackEngineerApp(BaseReferenceApp):
 
         context = context or {}
         project_id = context.get("project_id", "full-stack-engineer-default")
+
         result = await adaptive_runtime.execute(
             user_input, project_id=project_id, force_pipeline=self.pipeline
         )
@@ -115,6 +123,7 @@ def get_app() -> FullStackEngineerApp:
 
 
 __all__ = [
-    "Any",
-    "BaseReferenceApp",
+    "FullStackEngineerApp",
+    "get_app",
+    "FullStackEngineerEngine",
 ]

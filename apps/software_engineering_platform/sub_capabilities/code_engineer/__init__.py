@@ -30,19 +30,17 @@ class CodeEngineerApp(BaseReferenceApp):
     async def _ensure_components(self):
         if self._components_loaded:
             return
-        from apps.code_engineer.analyzer import code_analyzer
-        from apps.code_engineer.architecture_patterns import (
-            architecture_pattern_analyzer,
-        )
-        from apps.code_engineer.architecture_reader import ArchitectureReader, read_architecture
-        from apps.code_engineer.dependency_graph import DependencyGraphBuilder
-        from apps.code_engineer.impact_analyzer import ImpactAnalyzer
-        from apps.code_engineer.parser import code_parser
-        from apps.code_engineer.patch_generator import PatchGenerator
-        from apps.code_engineer.refactoring_engine import RefactoringEngine
-        from apps.code_engineer.regression_analyzer import RegressionAnalyzer
-        from apps.code_engineer.secure_coding import secure_coding_analyzer
-        from apps.code_engineer.test_generator import TestGenerator
+        from .analyzer import code_analyzer
+        from .architecture_patterns import architecture_pattern_analyzer
+        from .architecture_reader import ArchitectureReader, read_architecture
+        from .dependency_graph import DependencyGraphBuilder
+        from .impact_analyzer import ImpactAnalyzer
+        from .parser import code_parser
+        from .patch_generator import PatchGenerator
+        from .refactoring_engine import RefactoringEngine
+        from .regression_analyzer import RegressionAnalyzer
+        from .secure_coding import secure_coding_analyzer
+        from .test_generator import TestGenerator
 
         self.parser = code_parser
         self.analyzer = code_analyzer

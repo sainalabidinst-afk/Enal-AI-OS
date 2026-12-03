@@ -11,7 +11,7 @@ import ast
 import logging
 from dataclasses import dataclass, field
 
-from apps.qa_engineer.schemas import CoverageReport, QATestArtifact
+from .schemas import CoverageReport, QATestArtifact
 
 logger = logging.getLogger(__name__)
 

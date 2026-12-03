@@ -10,7 +10,7 @@ from __future__ import annotations
 
 import logging
 
-from apps.qa_engineer.schemas import QATestArtifact, TestType
+from .schemas import QATestArtifact, TestType
 
 logger = logging.getLogger(__name__)
 

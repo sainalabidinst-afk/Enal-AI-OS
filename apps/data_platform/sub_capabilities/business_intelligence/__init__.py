@@ -4,8 +4,8 @@ Business Intelligence Capability Pack — __init__.py
 
 from typing import Any
 
-from apps.business_intelligence.engine import BusinessIntelligenceEngine
-from apps.business_intelligence.schemas import (
+from .engine import BusinessIntelligenceEngine
+from .schemas import (
     BusinessContext,
     BusinessIntelligenceInputs,
     BusinessIntelligenceOperation,
@@ -16,7 +16,7 @@ from apps.business_intelligence.schemas import (
     KpiMetric,
     ScenarioAnalysis,
 )
-from apps.business_intelligence.worker import BusinessIntelligenceWorker
+from .worker import BusinessIntelligenceWorker
 
 from apps.base import BaseReferenceApp
 
@@ -37,7 +37,7 @@ class BusinessIntelligenceApp(BaseReferenceApp):
     async def run(self, user_input: str, context: dict[str, Any] | None = None) -> dict[str, Any]:
         task = dict(context or {})
         task.setdefault("user_input", user_input)
-        return self.worker.execute(task)
+        return await self.worker.execute(task)
 
 
 def get_app() -> BusinessIntelligenceApp:

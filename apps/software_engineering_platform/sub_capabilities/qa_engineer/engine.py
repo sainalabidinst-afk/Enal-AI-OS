@@ -6,11 +6,11 @@ Orchestrates the full QA pipeline:
     2. Integration Test Generation
     3. Regression Test Automation
     4. Mutation Testing
-    5. Golden Test Generation
-    6. Benchmark Test Generation
-    7. Flaky Test Detection
-    8. Coverage Analysis → Experience Memory
-    9. Performance Validation
+    4. Golden Test Generation
+    5. Benchmark Test Generation
+    5. Flaky Test Detection
+    6. Coverage Analysis → Experience Memory
+    6. Performance Validation
 
 All business logic resides here (per ADR-004). The Worker is a thin
 adapter (per ADR-003).
@@ -22,12 +22,12 @@ import logging
 import time
 from typing import Any
 
-from apps.qa_engineer.coverage_analyzer import CoverageAnalyzer
-from apps.qa_engineer.flaky_detector import FlakyDetector
-from apps.qa_engineer.golden_test_gen import GoldenTestGenerator
-from apps.qa_engineer.mutation_tester import MutationTester
-from apps.qa_engineer.performance_validator import PerformanceValidator
-from apps.qa_engineer.schemas import (
+from .coverage_analyzer import CoverageAnalyzer
+from .flaky_detector import FlakyDetector
+from .golden_test_gen import GoldenTestGenerator
+from .mutation_tester import MutationTester
+from .performance_validator import PerformanceValidator
+from .schemas import (
     CoverageReport,
     MutationReport,
     PerformanceValidation,
@@ -36,8 +36,8 @@ from apps.qa_engineer.schemas import (
     QATestSummary,
     TestQualityRecord,
 )
-from apps.qa_engineer.test_generator import TestGenerator
-from apps.qa_engineer.test_strategies import TestGenerationStrategies
+from .test_generator import TestGenerator
+from .test_strategies import TestGenerationStrategies
 
 logger = logging.getLogger(__name__)
 

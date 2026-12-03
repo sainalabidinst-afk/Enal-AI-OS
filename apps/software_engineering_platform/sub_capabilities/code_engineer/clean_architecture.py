@@ -1,11 +1,20 @@
 """
 Clean Architecture Analysis
-=============================
+===========================
 
 Clean Architecture layer analysis and entity purity checks.
 """
 
-from apps.code_engineer.architecture_patterns import ArchitectureFinding, ArchitectureSeverity
+from __future__ import annotations
+
+import logging
+from dataclasses import dataclass, field
+from typing import Any
+
+from .architecture_base import ArchitectureSeverity, ArchitectureFinding
+
+
+logger = logging.getLogger(__name__)
 
 
 class CleanArchitectureAnalyzer:

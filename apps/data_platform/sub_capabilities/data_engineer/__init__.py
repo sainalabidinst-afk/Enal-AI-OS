@@ -4,8 +4,8 @@ Data Engineer — __init__.py
 
 from typing import Any
 
-from apps.data_engineer.engine import DataEngineerEngine
-from apps.data_engineer.schemas import (
+from .engine import DataEngineerEngine
+from .schemas import (
     ChangeType,
     DataEngineeringReport,
     DataEngineeringRequest,
@@ -30,7 +30,7 @@ from apps.data_engineer.schemas import (
     TimeSeriesReport,
     TransformOperation,
 )
-from apps.data_engineer.worker import DataEngineerWorker
+from .worker import DataEngineerWorker
 
 from apps.base import BaseReferenceApp
 

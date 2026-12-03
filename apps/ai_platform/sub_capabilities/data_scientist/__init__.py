@@ -4,8 +4,8 @@ Data Scientist Capability Pack — __init__.py
 
 from typing import Any
 
-from apps.data_scientist.engine import DataScientistEngine
-from apps.data_scientist.schemas import (
+from .engine import DataScientistEngine
+from .schemas import (
     BusinessContext,
     DataScientistInputs,
     DataScientistOperation,
@@ -17,7 +17,7 @@ from apps.data_scientist.schemas import (
     PipelineResult,
     TrainingSummary,
 )
-from apps.data_scientist.worker import DataScientistWorker
+from .worker import DataScientistWorker
 
 from apps.base import BaseReferenceApp
 
@@ -38,7 +38,7 @@ class DataScientistApp(BaseReferenceApp):
     async def run(self, user_input: str, context: dict[str, Any] | None = None) -> dict[str, Any]:
         task = dict(context or {})
         task.setdefault("user_input", user_input)
-        return self.worker.execute(task)
+        return await self.worker.execute(task)
 
 
 def get_app() -> DataScientistApp:

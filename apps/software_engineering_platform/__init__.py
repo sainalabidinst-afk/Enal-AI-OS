@@ -1,6 +1,6 @@
 """
 Software Engineering Platform Capability Pack
-==============================================
+=============================================
 
 Consolidated software engineering platform integrating:
 - Code Engineer: Clean code generation, refactoring, design patterns
@@ -10,12 +10,12 @@ Consolidated software engineering platform integrating:
 
 from apps.software_engineering_platform.sub_capabilities.code_engineer import CodeEngineerEngine
 from apps.software_engineering_platform.sub_capabilities.full_stack_engineer import (
-    FullStackEngineerEngine,
+    FullStackEngineerApp,
 )
 from apps.software_engineering_platform.sub_capabilities.qa_engineer import QAEngineerEngine
 
 __all__ = [
     "CodeEngineerEngine",
-    "FullStackEngineerEngine",
+    "FullStackEngineerApp",
     "QAEngineerEngine",
 ]

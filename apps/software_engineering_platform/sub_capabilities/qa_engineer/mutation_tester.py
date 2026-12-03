@@ -12,7 +12,7 @@ import logging
 import random
 from dataclasses import dataclass
 
-from apps.qa_engineer.schemas import MutantStatus, MutationReport, QATestArtifact
+from .schemas import MutantStatus, MutationReport, QATestArtifact
 
 logger = logging.getLogger(__name__)
 

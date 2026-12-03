@@ -65,6 +65,8 @@ class Settings(BaseSettings):
     ANTHROPIC_API_KEY: str = ""
     GOOGLE_API_KEY: str = ""
     GEMINI_API_KEY: str = ""
+    GROQ_API_KEY: str = ""
+    OPENROUTER_API_KEY: str = ""
     OLLAMA_BASE_URL: str = "http://localhost:11434"
 
     STT_PROVIDER: str = "whisper"
@@ -94,9 +96,9 @@ class Settings(BaseSettings):
     JENNY_TTS_VOICE_ID: str = "2E0E83F1-1B49-4C73-9D92-A6C6E9A9A9A5"
     JENNY_LANGUAGE: str = "id"
 
-    DEFAULT_MODEL: str = "ollama/llama3:8b"
-    DEFAULT_REASONING_MODEL: str = "ollama/llama3:8b"
-    DEFAULT_EMBEDDING_MODEL: str = "ollama/nomic-embed-text"
+    DEFAULT_MODEL: str = "ollama/qwen2.5:14b"
+    DEFAULT_REASONING_MODEL: str = "ollama/deepseek-r1:14b"
+    DEFAULT_EMBEDDING_MODEL: str = "ollama/bge-m3"
     DEFAULT_TRADING_SYMBOL: str = "IHSG"
     FALLBACK_MODEL: str = "ollama/qwen2.5:0.5b"
     FALLBACK_REASONING_MODEL: str = "ollama/qwen2.5:0.5b"

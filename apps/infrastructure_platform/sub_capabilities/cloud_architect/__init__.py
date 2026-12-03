@@ -4,8 +4,8 @@ Cloud Architect — __init__.py
 
 from typing import Any
 
-from apps.cloud_architect.engine import CloudArchitectEngine
-from apps.cloud_architect.schemas import (
+from .engine import CloudArchitectEngine
+from .schemas import (
     ArchitecturePattern,
     BusinessContext,
     CloudArchitectRecord,
@@ -16,7 +16,7 @@ from apps.cloud_architect.schemas import (
     LandingZoneSpec,
     RegionStrategy,
 )
-from apps.cloud_architect.worker import CloudArchitectWorker
+from .worker import CloudArchitectWorker
 
 from apps.base import BaseReferenceApp
 

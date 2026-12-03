@@ -1,6 +1,6 @@
 """
 Architecture Patterns Knowledge
-=================================
+================================
 
 Implements RFC-0006 Code Knowledge Expansion:
 - Clean Architecture: layer detection, dependency rule, boundaries
@@ -17,50 +17,17 @@ import logging
 from dataclasses import dataclass, field
 from typing import Any
 
-from apps.code_engineer.parser import CodeAST
+from .parser import CodeAST
+from .architecture_base import ArchitectureSeverity, ArchitectureFinding
 
 logger = logging.getLogger(__name__)
 
 
-class ArchitectureSeverity:
-    CRITICAL = "critical"
-    HIGH = "high"
-    MEDIUM = "medium"
-    LOW = "low"
-    INFO = "info"
-
-
-@dataclass
-class ArchitectureFinding:
-    """A single architecture pattern finding."""
-
-    category: str
-    severity: str
-    description: str
-    recommendation: str
-    line_number: int
-    confidence: float = 1.0
-    pattern: str = ""
-    examples: list[str] = field(default_factory=list)
-
-    def to_dict(self) -> dict[str, Any]:
-        return {
-            "category": self.category,
-            "severity": self.severity,
-            "description": self.description,
-            "recommendation": self.recommendation,
-            "line_number": self.line_number,
-            "confidence": round(self.confidence, 2),
-            "pattern": self.pattern,
-            "examples": self.examples,
-        }
-
-
-from apps.code_engineer.clean_architecture import CleanArchitectureAnalyzer  # noqa: E402
-from apps.code_engineer.cqrs_analysis import CQRSAnalyzer  # noqa: E402
-from apps.code_engineer.ddd_analysis import DDDAnalyzer  # noqa: E402
-from apps.code_engineer.event_sourcing_analysis import EventSourcingAnalyzer  # noqa: E402
-from apps.code_engineer.solid_analysis import SOLIDAnalyzer  # noqa: E402
+from .clean_architecture import CleanArchitectureAnalyzer
+from .cqrs_analysis import CQRSAnalyzer
+from .ddd_analysis import DDDAnalyzer
+from .event_sourcing_analysis import EventSourcingAnalyzer
+from .solid_analysis import SOLIDAnalyzer
 
 
 class ArchitecturePatternAnalyzer:

@@ -12,7 +12,7 @@ import re
 from dataclasses import dataclass
 from typing import Any
 
-from apps.qa_engineer.schemas import QATestArtifact, TestType
+from .schemas import QATestArtifact, TestType
 
 
 @dataclass

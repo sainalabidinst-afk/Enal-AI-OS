@@ -4,8 +4,8 @@ AI Engineer — __init__.py
 
 from typing import Any
 
-from apps.ai_engineer.engine import AIEngineerEngine
-from apps.ai_engineer.schemas import (
+from .engine import AIEngineerEngine
+from .schemas import (
     AgentArchitectureType,
     AgentSpec,
     AIEngineerRecord,
@@ -26,7 +26,7 @@ from apps.ai_engineer.schemas import (
     RAGStrategy,
     ToolSpec,
 )
-from apps.ai_engineer.worker import AIEngineerWorker
+from .worker import AIEngineerWorker
 
 from apps.base import BaseReferenceApp
 

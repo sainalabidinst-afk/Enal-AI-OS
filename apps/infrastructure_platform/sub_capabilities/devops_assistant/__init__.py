@@ -32,8 +32,8 @@ Result
 
 from typing import Any
 
-from apps.devops_assistant.engine import DevOpsEngine
-from apps.devops_assistant.worker import DevOpsWorker
+from .engine import DevOpsEngine
+from .worker import DevOpsWorker
 
 from apps.base import BaseReferenceApp
 

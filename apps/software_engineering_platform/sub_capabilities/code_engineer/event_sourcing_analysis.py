@@ -1,6 +1,6 @@
 """
 Event Sourcing Analysis
-========================
+=======================
 
 Event Sourcing pattern analysis.
 
@@ -10,7 +10,7 @@ Event Sourcing pattern analysis.
 - Snapshot: periodic state snapshots for performance
 """
 
-from apps.code_engineer.architecture_patterns import ArchitectureFinding, ArchitectureSeverity
+from .architecture_base import ArchitectureFinding, ArchitectureSeverity
 
 
 class EventSourcingAnalyzer:
